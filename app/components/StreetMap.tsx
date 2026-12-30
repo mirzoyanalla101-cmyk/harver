@@ -72,7 +72,8 @@ export function StreetMap({ places, label, height = "380px" }: { places: Place[]
         "& a.hraver-pin:hover": { background: "cobalt" },
       }}
     >
-      <Box ref={box} role="region" aria-label={label} position="absolute" inset={0} />
+      {/* Sized, not positioned: the library sets its own "position" on this element. */}
+      <Box ref={box} role="region" aria-label={label} w="full" h="full" />
       {failed && (
         <Text position="absolute" inset="auto 16px 16px" bg="white" p={3} borderRadius="control">
           {t("venue.mapError")}

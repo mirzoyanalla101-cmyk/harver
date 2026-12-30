@@ -149,6 +149,14 @@ test("unknown addresses, sold-out and cancelled events", async ({ page }) => {
   await expect(page.locator("#dates").getByText("Sold out")).toBeVisible();
 });
 
+test("the street map fills its box and shows every venue", async ({ page }) => {
+  await page.route("https://tiles.openfreemap.org/**", (r) => r.fulfill({ json: { version: 8, sources: {}, layers: [] } }));
+  await page.goto("/en/venues");
+  const map = page.getByRole("region", { name: "Venues" });
+  await expect(map.locator(".hraver-pin")).toHaveCount(4);
+  expect((await map.boundingBox())?.height).toBeGreaterThan(300);
+});
+
 for (const path of ["/en", "/hy/events", "/ru/events?view=calendar", "/en/events/the-cloud-tailor", "/hy/venues/karas-theatre", "/ru/artists/tsiran-radio", "seats"]) {
   test(`no accessibility errors, overflow or console errors: ${path}`, async ({ page }) => {
     const problems: string[] = [];
